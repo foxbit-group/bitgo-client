@@ -74,6 +74,7 @@ module BitgoClient
       return if logger.nil?
 
       if message.is_a?(Hash)
+        message = message.dup
         SENSITIVE_KEYS.each { |key| message[key] = "[FILTERED]" if message.key?(key) }
         message = message.to_json
       end
